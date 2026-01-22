@@ -13,7 +13,7 @@ All read portions are XORed together into output.bin
 import os
 
 DATA_DIR = "data"
-OUTPUT_FILE = "output.bin"
+OUTPUT_FILE = DATA_DIR + "/output.bin"
 CHUNK_SIZE = 8 * 1024 * 1024  # 8 MB
 NUM_FILES = 5
 READ_SIZE = 1024  # Read 1 KB from each chunk
