@@ -5,7 +5,7 @@ import random
 
 DATA_DIR = "data"
 FILE_SIZE = 41 * 1024 * 1024  # 41 MB
-NUM_FILES = 5
+NUM_FILES = 6
 CHUNK_SIZE = 1024 * 1024  # Write in 1 MB chunks for efficiency
 
 os.makedirs(DATA_DIR, exist_ok=True)
