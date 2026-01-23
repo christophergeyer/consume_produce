@@ -9,7 +9,7 @@ With 8 MB chunk size:
 - File 3: read from chunk 3 (offset 24 MB)
 - File 4: read from chunk 4 (offset 32 MB)
 
-All read portions are XORed together and printed as hex.
+All read portions are XORed together and saved to xor_result.bin.
 """
 
 import sys
@@ -71,8 +71,14 @@ def main():
         for j in range(len(result)):
             result[j] ^= chunk[j]
 
+    # Save result to local file
+    output_file = "data/xor_result.bin"
+    with open(output_file, "wb") as f:
+        f.write(result)
+
     print(f"\nXORed {NUM_FILES} chunks ({len(result)} bytes)")
-    print(f"Result (first 64 bytes hex): {result[:64].hex()}")
+    print(f"Saved to: {output_file}")
+    print(f"First 64 bytes hex: {result[:64].hex()}")
 
 
 if __name__ == "__main__":
