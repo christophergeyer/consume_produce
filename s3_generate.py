@@ -1,12 +1,15 @@
 """Generate 6 numbered files and upload to S3, each 41 MB with random data.
 
 Usage: python s3_generate.py s3://bucket/path/to/data/
+
+Uploads include x-amz-meta-blake3 metadata for roar tracking.
 """
 
 import sys
 import random
 import io
 import boto3
+import blake3
 
 FILE_SIZE = 41 * 1024 * 1024  # 41 MB
 NUM_FILES = 6
@@ -51,11 +54,19 @@ def main():
             buffer.write(chunk)
             bytes_written += len(chunk)
 
+        # Compute blake3 hash
+        buffer.seek(0)
+        file_hash = blake3.blake3(buffer.read()).hexdigest()
         buffer.seek(0)
 
-        # Upload to S3
-        s3.upload_fileobj(buffer, bucket, key)
-        print(f"  Done: {FILE_SIZE} bytes uploaded")
+        # Upload to S3 with blake3 metadata
+        s3.upload_fileobj(
+            buffer,
+            bucket,
+            key,
+            ExtraArgs={'Metadata': {'blake3': file_hash}}
+        )
+        print(f"  Done: {FILE_SIZE} bytes, blake3: {file_hash[:16]}...")
 
     print(f"\nUploaded {NUM_FILES} files to {s3_url}")
 
